@@ -10,7 +10,7 @@
 ## Funcionalidades criadas:
 
 ### Módulo Aluno - Perfil do aluno
-
+#### Perfil do Aluno
 ```javascript
 let userInfo
 $(document).ready(() => {
