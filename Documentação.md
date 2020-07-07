@@ -13,6 +13,8 @@
 
 #### Controller
 
+##### Endpoint de recuperação de medalhas
+
 ```java
 public void buscaMedalhas() {
   get("/buscarmedalha/:email", (request, respose) -> {
