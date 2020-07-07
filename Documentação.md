@@ -205,7 +205,7 @@ function _formAvaliarAluno() {
   }
 ```
 
-#### Endpoint de criação e recuperação de competências
+##### Endpoint de criação e recuperação de competências
 
 ```java
   public void competencias() {
