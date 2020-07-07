@@ -231,5 +231,56 @@ function _formAvaliarAluno() {
 
   });
 }
+```
 
+#### Endpoint de criação de medalhas
+
+```java
+	public void medalhas() {
+		post("/inserirmedalha", new Route() {
+			@Override
+			public Object handle(final Request request, final Response response) {
+				try {
+					response.header("Access-Control-Allow-Origin", "*");
+					String jsonString = request.body();
+					Document medalData = Document.parse(jsonString);
+					
+					//if() {
+					model.addMedalha(medalData);
+					return medalData.toJson();
+					//}
+				}catch (Exception ex) {
+					return "erro 500" + ex;
+				}
+			}
+		});
+	}
+```
+
+#### Endpoint de criação e recuperação de competências
+
+```java
+	public void competencias() {
+		post("/competencias", new Route() {
+			@Override
+			public Object handle(final Request request, final Response response) {
+				try {
+					response.header("Access-Control-Allow-Origin", "*");
+					String jsonString = request.body();
+					Document competenciasData = Document.parse(jsonString);
+					
+					//if() {
+					model.addCompetencias(competenciasData);
+					return competenciasData.toJson();
+					//}
+				}catch (Exception ex) {
+					return "erro 500" + ex;
+				}
+			}
+		});
+		get("/listarCompetencias", (req, res) -> {
+			return model.listCompetencias();
+		});
+	}
+	
 ```
