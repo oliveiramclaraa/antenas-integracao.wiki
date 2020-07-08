@@ -42,28 +42,11 @@ Por fim, é possível escolher a medalha entre as opções bronze, prata ou ouro
 A escolha das informações descritas acima são obrigatórias para atribuição de medalhas para um aluno. Na falta de alguma destas, o modal exibirá um aviso abaixo do correspondente campo.
 #### Controller
 
-##### Endpoint de criação de medalhas
-
-```java
-  public void medalhas() {
-    post("/inserirmedalha", new Route() {
-      @Override
-      public Object handle(final Request request, final Response response) {
-        try {
-          response.header("Access-Control-Allow-Origin", "*");
-          String jsonString = request.body();
-          Document medalData = Document.parse(jsonString);
-          model.addMedalha(medalData);
-          return medalData.toJson();
-        }catch (Exception ex) {
-          return "erro 500" + ex;
-        }
-      }
-    });
-  }
-```
-
 ##### Endpoint de criação e recuperação de competências
+
+Através do modal de avaliação de aluno, é possível criar uma nova competência, ou escolher uma competência já existente.
+
+A criação de uma nova competência e a recuperação das competências existentes é são de responsabilidade dos métodos post e get do endpoint 'competencia', respectivamente.
 
 ```java
   public void competencias() {
@@ -83,6 +66,29 @@ A escolha das informações descritas acima são obrigatórias para atribuição
     });
     get("/listarCompetencias", (req, res) -> {
       return model.listCompetencias();
+    });
+  }
+```
+
+##### Endpoint de criação de medalhas
+
+O modal de avaliação de aluno envia as informações da medalha em formato json para o banco de dados, através do endpoint abaixo:
+
+```java
+  public void medalhas() {
+    post("/inserirmedalha", new Route() {
+      @Override
+      public Object handle(final Request request, final Response response) {
+        try {
+          response.header("Access-Control-Allow-Origin", "*");
+          String jsonString = request.body();
+          Document medalData = Document.parse(jsonString);
+          model.addMedalha(medalData);
+          return medalData.toJson();
+        }catch (Exception ex) {
+          return "erro 500" + ex;
+        }
+      }
     });
   }
 ```
