@@ -31,6 +31,15 @@ public void buscaMedalhas() {
 
 [Código do modal de avaliação em JavaScript](https://github.com/oliveiramclaraa/antenas-integracao/blob/master/src/main/resources/static/professor/js/projetos.js#L315)
 
+O código foi feito em JavaScript para acompanhar a estrutura existente no projeto.
+
+O modal permite ao professor escolher um aluno entre os registrados no banco de dados, através de uma lista (dropdown). 
+
+Também é possível escolher uma competência já registrada através de uma lista (dropdown), ou criar uma nova, através de um campo de texto.
+
+Por fim, é possível escolher a medalha entre as opções bronze, prata ou ouro.
+
+A escolha das informações descritas acima são obrigatórias para atribuição de medalhas para um aluno. Na falta de alguma destas, o modal exibirá um aviso abaixo do correspondente campo.
 #### Controller
 
 ##### Endpoint de criação de medalhas
